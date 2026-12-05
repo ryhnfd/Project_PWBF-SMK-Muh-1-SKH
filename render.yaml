@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: smkmuh1skh-api
+    runtime: python
+    region: singapore
+    rootDir: backend
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: smkmuh1skh-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://smkmuh1skh.my.id
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://smkmuh1skh-api.onrender.com,https://smkmuh1skh.my.id
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_DIRECT_URL
+        sync: false

@@ -1,4 +1,8 @@
-# Website SMK Muhammadiyah 1 Sukoharjo
+# Project_PWBF-SMK-Muh-1-SKH
+
+Repo tugas PWBF dengan objek SMK Muhammadiyah 1 Sukoharjo.
+
+## Website SMK Muhammadiyah 1 Sukoharjo
 
 Monorepo untuk backend Django REST Framework dan frontend Vite + React + Tailwind CSS.
 

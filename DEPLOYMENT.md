@@ -112,6 +112,8 @@ Render meminta verifikasi kartu:
    direct Neon; koneksi pooled dipakai oleh API saat runtime.
 4. Setelah deployment berhasil, uji
    `https://<hostname-api-vercel>/api/profil/` dan pastikan hasilnya JSON.
+   Membuka root `https://<hostname-api-vercel>/` akan mengarahkan ke indeks
+   endpoint di `/api/`.
    Aktifkan akses ke system environment variables di Vercel. Django otomatis
    menambahkan `VERCEL_URL` dan `VERCEL_PROJECT_PRODUCTION_URL` ke
    `ALLOWED_HOSTS`.

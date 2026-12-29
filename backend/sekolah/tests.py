@@ -2,7 +2,13 @@ from django.core.management import call_command
 from django.test import TestCase
 from rest_framework.test import APIClient
 
-from .models import BeritaAgenda, KompetensiKeahlian, PesanKontak, ProfilSekolah
+from .models import (
+    BeritaAgenda,
+    KompetensiKeahlian,
+    PesanKontak,
+    PimpinanGuru,
+    ProfilSekolah,
+)
 
 
 class SeedSmkCommandTests(TestCase):
@@ -20,12 +26,25 @@ class SeedSmkCommandTests(TestCase):
         self.assertIn("berdiri pada 1993", profile.sejarah)
         self.assertIn("Berdasarkan Iman dan Taqwa", profile.visi)
         self.assertEqual(profile.misi.count("\n") + 1, 8)
+        self.assertEqual(profile.tujuan.count("\n") + 1, 7)
+        self.assertIn("Istiqomah dalam Beribadah", profile.slogan)
+        self.assertEqual(profile.motto, "Disiplin, Cerdas, Sukses")
+        self.assertIn("120 titik CCTV", profile.fasilitas)
         self.assertEqual(profile.telepon, "0271-593187")
+        self.assertEqual(profile.telepon_call_center, "085188244650")
+        self.assertEqual(profile.telepon_ppdb, "0856-4750-2098")
+        self.assertEqual(profile.telepon_humas, "0851-7156-4293")
+        self.assertEqual(profile.email, "info@smkmuh1-skh.sch.id")
         self.assertIn("smkmuh1-skh.sch.id", profile.sumber_data)
         self.assertEqual(profile.npsn, "")
-        self.assertEqual(profile.email, "")
         self.assertEqual(KompetensiKeahlian.objects.count(), 6)
-        self.assertEqual(BeritaAgenda.objects.count(), 3)
+        self.assertEqual(BeritaAgenda.objects.count(), 9)
+        self.assertTrue(
+            PimpinanGuru.objects.filter(
+                nama="Ahmad Sigit Riswanto, M.Pd.",
+                jabatan="Kepala Sekolah",
+            ).exists()
+        )
         self.assertTrue(
             all(BeritaAgenda.objects.values_list("sumber_data", flat=True))
         )
@@ -49,7 +68,8 @@ class SeedSmkCommandTests(TestCase):
         call_command("seed_smk")
 
         self.assertEqual(KompetensiKeahlian.objects.count(), 6)
-        self.assertEqual(BeritaAgenda.objects.count(), 3)
+        self.assertEqual(BeritaAgenda.objects.count(), 9)
+        self.assertEqual(PimpinanGuru.objects.count(), 1)
         self.assertEqual(
             KompetensiKeahlian.objects.get(slug="tsm").deskripsi,
             "Deskripsi hasil verifikasi pengelola.",

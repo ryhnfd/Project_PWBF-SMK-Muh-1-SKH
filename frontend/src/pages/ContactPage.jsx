@@ -74,6 +74,30 @@ export default function ContactPage() {
                       {profile?.telepon ? <a href={`tel:${profile.telepon}`} className="hover:text-[#805900]">{profile.telepon}</a> : "Belum dicantumkan pada data API."}
                     </dd>
                   </div>
+                  {profile?.telepon_call_center && (
+                    <div>
+                      <dt className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Call Center</dt>
+                      <dd className="mt-1 text-slate-800">
+                        <a href={`tel:${profile.telepon_call_center}`} className="hover:text-[#805900]">{profile.telepon_call_center}</a>
+                      </dd>
+                    </div>
+                  )}
+                  {profile?.telepon_ppdb && (
+                    <div>
+                      <dt className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Direktur PPDB</dt>
+                      <dd className="mt-1 text-slate-800">
+                        <a href={`tel:${profile.telepon_ppdb}`} className="hover:text-[#805900]">{profile.telepon_ppdb}</a>
+                      </dd>
+                    </div>
+                  )}
+                  {profile?.telepon_humas && (
+                    <div>
+                      <dt className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Admin Humas</dt>
+                      <dd className="mt-1 text-slate-800">
+                        <a href={`tel:${profile.telepon_humas}`} className="hover:text-[#805900]">{profile.telepon_humas}</a>
+                      </dd>
+                    </div>
+                  )}
                   <div>
                     <dt className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Email</dt>
                     <dd className="mt-1 text-slate-800">

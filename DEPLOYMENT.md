@@ -4,9 +4,10 @@ Panduan ini menggunakan **Neon (PostgreSQL) + Render (Django REST Framework) +
 Vercel (Vite/React)**. Blueprint Render ada di `render.yaml`; konfigurasi SPA
 Vercel ada di `frontend/vercel.json`.
 
-> `smkmuh1skh.my.id` diperlakukan sebagai domain apex/root. Jika yang dimaksud
-> juga `www.smkmuh1skh.my.id`, tambahkan domain itu terpisah di Vercel dan
-> masukkan origin `https://www.smkmuh1skh.my.id` ke CORS backend.
+> Domain utama yang dituju adalah `https://www.smkmuh1skh.my.id`; tambahkan
+> `smkmuh1skh.my.id` juga di Vercel dan arahkan ke domain `www`. DNS kedua
+> domain saat ini belum resolve, jadi panduan dan konfigurasi ini belum
+> membuktikan bahwa situs sudah ter-deploy secara publik.
 
 ## 0. Siapkan repository
 
@@ -83,8 +84,8 @@ string dari dashboard. Periksa **Render → service → Environment**:
 | `DJANGO_ALLOWED_HOSTS` | `smkmuh1skh-api.onrender.com`; settings juga menerima `RENDER_EXTERNAL_HOSTNAME` dari Render. |
 | `DATABASE_URL` | Pooled Neon connection string, termasuk parameter TLS. |
 | `DATABASE_DIRECT_URL` | Direct Neon connection string untuk migration/seed saat build. |
-| `CORS_ALLOWED_ORIGINS` | `https://smkmuh1skh.my.id` (tanpa trailing slash). |
-| `CSRF_TRUSTED_ORIGINS` | Origin HTTPS API dan frontend yang dipakai. Blueprint memberi nilai awal. |
+| `CORS_ALLOWED_ORIGINS` | `https://www.smkmuh1skh.my.id,https://smkmuh1skh.my.id` (tanpa trailing slash). |
+| `CSRF_TRUSTED_ORIGINS` | Origin HTTPS API dan kedua domain frontend. Blueprint memberi nilai awal. |
 | `PORT` | Disediakan Render; jangan buat nilai manual kecuali ada kebutuhan khusus. |
 
 Jika nama service/domain `.onrender.com` berubah, perbarui `DJANGO_ALLOWED_HOSTS`
@@ -137,21 +138,22 @@ rencanakan perpindahan data dan deploy beberapa tahap.
 ## 4. Sambungkan domain dan aktifkan HTTPS
 
 1. Di Vercel, buka project frontend → **Settings → Domains**, lalu tambahkan
-   `smkmuh1skh.my.id`.
-2. Vercel akan menampilkan DNS record yang dibutuhkan. Pada panel DNS registrar
-   domain, buat record yang nilainya persis seperti rekomendasi Vercel. Untuk
-   domain apex, Vercel biasanya meminta record `A` dengan nama `@`; gunakan
-   nilai yang ditampilkan dashboard untuk project tersebut, bukan nilai
+   `www.smkmuh1skh.my.id` dan `smkmuh1skh.my.id`. Jadikan alamat `www` sebagai
+   domain utama dan atur apex agar redirect ke `www`.
+2. Vercel akan menampilkan DNS record yang dibutuhkan untuk masing-masing
+   domain. Pada panel DNS registrar, buat record yang nilainya persis seperti
+   rekomendasi Vercel. Untuk domain apex, Vercel biasanya meminta record `A`
+   dengan nama `@`; gunakan nilai yang ditampilkan dashboard, bukan nilai
    tebakan dari panduan lain.
 3. Hapus hanya record `A`/`AAAA` lama yang bertentangan dengan instruksi Vercel.
    Jangan menghapus `MX`, `TXT`, atau mengganti nameserver tanpa menyalin record
    email dan verifikasi yang sudah ada.
-4. Tunggu DNS terpropagasi, lalu pastikan status domain di Vercel menjadi
-   **Valid** dan sertifikat TLS/SSL aktif. Vercel menerbitkan sertifikat untuk
-   domain terverifikasi; uji `https://smkmuh1skh.my.id`.
-5. Pastikan `CORS_ALLOWED_ORIGINS` di Render berisi origin frontend yang tepat,
-   dengan protokol `https://` dan tanpa trailing slash. Jika memilih versi
-   `www`, masukkan origin `www` juga. Simpan perubahan dan deploy backend lagi.
+4. Tunggu DNS terpropagasi, lalu pastikan kedua domain berstatus **Valid** di
+   Vercel dan sertifikat TLS/SSL aktif. Uji
+   `https://www.smkmuh1skh.my.id` dan pastikan apex redirect ke sana.
+5. Pastikan `CORS_ALLOWED_ORIGINS` di Render berisi kedua origin frontend,
+   dengan protokol `https://` dan tanpa trailing slash. Simpan perubahan dan
+   deploy backend lagi.
 
 ## 5. Pemeriksaan akhir
 
@@ -162,7 +164,7 @@ https://smkmuh1skh-api.onrender.com/api/
 https://smkmuh1skh-api.onrender.com/api/profil/
 https://smkmuh1skh-api.onrender.com/api/jurusan/
 https://smkmuh1skh-api.onrender.com/api/berita/
-https://smkmuh1skh.my.id/
+https://www.smkmuh1skh.my.id/
 ```
 
 Lalu coba kirim formulir Kontak dan buka langsung halaman detail jurusan/berita.

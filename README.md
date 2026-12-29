@@ -23,10 +23,12 @@ API berada di `http://127.0.0.1:8000/api/`. Buat superuser dengan `python manage
 
 Tanpa `DATABASE_URL`, backend menggunakan SQLite. Untuk PostgreSQL, isi `DATABASE_URL` dengan URL koneksi provider. Atur `CORS_ALLOWED_ORIGINS` ke origin frontend yang tepat sebelum deploy.
 
-`seed_smk` mengisi data profil, enam kompetensi keahlian, dan tiga berita dari
-website resmi sekolah. Data yang tidak ditemukan atau belum terkonfirmasi
-(misalnya NPSN, email, pimpinan terkini, dan ekstrakurikuler) dibiarkan kosong.
-Periksa kembali alamat/kontak dan lengkapi data melalui admin sebelum publikasi.
+`seed_smk` mengisi data profil, enam kompetensi keahlian, dan sembilan ringkasan
+berita dari website resmi sekolah. Profil awal juga mencakup visi, misi, tujuan,
+slogan, motto, fasilitas, dan nomor kontak yang dipublikasikan. Data yang tidak
+ditemukan atau belum terkonfirmasi (misalnya NPSN, alamat email, pimpinan
+terkini, dan daftar ekstrakurikuler) dibiarkan kosong. Periksa kembali
+informasinya dan lanjutkan pengelolaan melalui `/admin/`.
 
 ## Frontend (Vite + React)
 

@@ -17,16 +17,18 @@ export default function Header() {
       <div className="page-shell flex min-h-[76px] items-center justify-between gap-5">
         <Link
           to="/"
-          className="flex min-w-0 items-center gap-3"
+          className="flex min-w-0 items-center gap-2"
           onClick={() => setOpen(false)}
           aria-label="SMK Muhammadiyah 1 Sukoharjo — beranda"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#101b32] text-lg font-black text-[#f5c451]">
-            M
-          </span>
+          <img
+            src="/logo-smkmutuharjo.png"
+            alt="Logo SMK Mutuharjo"
+            className="h-11 w-[133px] shrink-0 object-contain"
+          />
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-extrabold text-[#101b32] sm:text-base">
-              SMK Muhammadiyah 1
+              Muhammadiyah 1
             </span>
             <span className="block text-xs font-semibold tracking-wide text-slate-500">
               Sukoharjo

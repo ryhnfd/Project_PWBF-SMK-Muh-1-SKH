@@ -48,6 +48,45 @@ export default function ProfilePage() {
             </div>
           </div>
         ) : <EmptyState>Profil sekolah belum tersedia.</EmptyState>}
+        {profile && (profile.slogan || profile.motto || profile.tujuan || profile.fasilitas) && (
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {(profile.slogan || profile.motto) && (
+              <article className="rounded-3xl bg-[#101b32] p-7 text-white md:col-span-2">
+                <p className="eyebrow text-[#f5c451]">Nilai sekolah</p>
+                {profile.slogan && (
+                  <>
+                    <h2 className="mt-3 text-xl font-black">Slogan</h2>
+                    <p className="prose-content mt-2 text-slate-200">{profile.slogan}</p>
+                  </>
+                )}
+                {profile.motto && (
+                  <p className="mt-4 font-extrabold text-[#f5c451]">{profile.motto}</p>
+                )}
+              </article>
+            )}
+            {profile.tujuan && (
+              <article className="rounded-3xl border border-slate-200 bg-white p-7">
+                <p className="eyebrow">Hasil yang dituju</p>
+                <h2 className="mt-2 text-2xl font-black text-[#101b32]">Tujuan Pendidikan</h2>
+                <p className="prose-content mt-4 text-slate-600">{profile.tujuan}</p>
+              </article>
+            )}
+            {profile.fasilitas && (
+              <article className="rounded-3xl border border-slate-200 bg-white p-7">
+                <p className="eyebrow">Sarana belajar</p>
+                <h2 className="mt-2 text-2xl font-black text-[#101b32]">Fasilitas</h2>
+                <ul className="mt-4 space-y-3">
+                  {profile.fasilitas.split("\n").filter(Boolean).map((facility) => (
+                    <li key={facility} className="flex gap-3 text-sm leading-6 text-slate-600">
+                      <span className="font-black text-[#b98512]" aria-hidden="true">✓</span>
+                      <span>{facility}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            )}
+          </div>
+        )}
       </section>
       <section className="bg-slate-50">
         <div className="page-shell section-space">

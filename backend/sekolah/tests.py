@@ -80,6 +80,11 @@ class PublicApiTests(TestCase):
     def setUp(self):
         self.client = APIClient()
 
+    def test_api_root_redirects_to_endpoint_index(self):
+        response = self.client.get("/")
+
+        self.assertRedirects(response, "/api/", fetch_redirect_response=False)
+
     def test_public_profile_is_read_only(self):
         ProfilSekolah.objects.create(nama="SMK Muhammadiyah 1 Sukoharjo")
 

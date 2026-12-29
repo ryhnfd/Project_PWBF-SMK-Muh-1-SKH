@@ -90,6 +90,31 @@ string dari dashboard. Periksa **Render → service → Environment**:
 Jika nama service/domain `.onrender.com` berubah, perbarui `DJANGO_ALLOWED_HOSTS`
 dan origin backend `CSRF_TRUSTED_ORIGINS` yang sesuai, lalu deploy ulang.
 
+### Alternatif tanpa Render: backend Django di Vercel
+
+Vercel mendukung Django melalui Python Functions. Gunakan opsi ini bila akun
+Render meminta verifikasi kartu:
+
+1. Buat project Vercel baru dari repository yang sama, tetapi atur **Root
+   Directory** ke `backend`. Vercel mendeteksi Django dari `manage.py`; file
+   `backend/vercel.json` menetapkan perintah build.
+2. Atur environment variables untuk **Production**:
+   - `DJANGO_SECRET_KEY`: kunci acak rahasia yang berbeda dari kunci lokal.
+   - `DJANGO_DEBUG`: `False`.
+   - `DJANGO_ALLOWED_HOSTS`: hostname produksi API Vercel yang diberikan setelah
+     project dibuat (tanpa `https://`).
+   - `DATABASE_URL`: pooled Neon connection string.
+   - `DATABASE_DIRECT_URL`: direct Neon connection string.
+   - `CORS_ALLOWED_ORIGINS`: `https://www.smkmutuharjo.my.id,https://smkmutuharjo.my.id`.
+   - `CSRF_TRUSTED_ORIGINS`: `https://<hostname-api-vercel>,https://www.smkmutuharjo.my.id,https://smkmutuharjo.my.id`.
+3. Simpan nilai rahasia hanya di Vercel Environment Variables. Saat deployment
+   Production, `vercel-build.sh` menjalankan migrasi dan seed melalui koneksi
+   direct Neon; koneksi pooled dipakai oleh API saat runtime.
+4. Setelah deployment berhasil, uji
+   `https://<hostname-api-vercel>/api/profil/` dan pastikan hasilnya JSON.
+   Vercel menyediakan `VERCEL_URL` untuk hostname deployment; Django
+   menambahkannya otomatis ke `ALLOWED_HOSTS`.
+
 ### Jalankan perintah produksi secara manual
 
 Build Blueprint normalnya sudah menjalankan migrate dan seed. Jika perlu
@@ -123,8 +148,9 @@ rencanakan perpindahan data dan deploy beberapa tahap.
 
    | Variable | Nilai |
    | --- | --- |
-   | `VITE_API_URL` | `https://smkmuh1skh-api.onrender.com/api` |
+   | `VITE_API_URL` | `https://<hostname-api-produksi>/api` |
 
+   Gunakan hostname API Render atau Vercel sesuai hosting backend yang dipilih.
    Terapkan ke **Production**. Nilai ini bukan rahasia; Vite menyertakannya
    dalam bundle browser. Jangan masukkan password atau secret backend ke
    variable berawalan `VITE_`.

@@ -26,6 +26,9 @@ ALLOWED_HOSTS = [
 render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
 if render_hostname and render_hostname not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(render_hostname)
+vercel_hostname = os.getenv("VERCEL_URL", "").strip()
+if vercel_hostname and vercel_hostname not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(vercel_hostname)
 
 INSTALLED_APPS = [
     "django.contrib.admin",

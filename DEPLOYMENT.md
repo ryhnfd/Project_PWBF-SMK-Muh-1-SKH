@@ -4,10 +4,9 @@ Panduan ini menggunakan **Neon (PostgreSQL) + Render (Django REST Framework) +
 Vercel (Vite/React)**. Blueprint Render ada di `render.yaml`; konfigurasi SPA
 Vercel ada di `frontend/vercel.json`.
 
-> Domain utama yang dituju adalah `https://www.smkmuh1skh.my.id`; tambahkan
-> `smkmuh1skh.my.id` juga di Vercel dan arahkan ke domain `www`. DNS kedua
-> domain saat ini belum resolve, jadi panduan dan konfigurasi ini belum
-> membuktikan bahwa situs sudah ter-deploy secara publik.
+> Domain yang digunakan adalah `smkmutuharjo.my.id`. Konfigurasi Vercel saat ini
+> mengarahkan domain apex ke `www`, jadi pastikan DNS `www.smkmutuharjo.my.id`
+> juga tersedia dan berstatus valid.
 
 ## 0. Siapkan repository
 
@@ -64,10 +63,10 @@ migration, sesuai panduan Django Neon.
    python manage.py seed_smk
    ```
 
-   `seed_smk` aman dijalankan ulang dan tidak menimpa profil yang sudah ada.
-   Seed memasukkan profil, enam kompetensi, dan tiga berita yang dikutip dari
-   website resmi. NPSN, email, pimpinan terkini, dan ekstrakurikuler yang tidak
-   terkonfirmasi dibiarkan kosong; verifikasi dan lengkapi melalui Django admin.
+   `seed_smk` aman dijalankan ulang dan tidak menimpa data yang sudah diisi.
+   Seed memasukkan profil, enam kompetensi, sembilan ringkasan berita, dan
+   pimpinan sekolah. NPSN serta daftar ekstrakurikuler yang belum tersedia
+   dibiarkan kosong; data tambahan dapat dikelola melalui Django admin.
 6. Tunggu deploy berstatus **Live**. URL backend dari konfigurasi adalah
    `https://smkmuh1skh-api.onrender.com`. Pastikan
    `https://smkmuh1skh-api.onrender.com/api/profil/` mengembalikan JSON.
@@ -84,7 +83,7 @@ string dari dashboard. Periksa **Render → service → Environment**:
 | `DJANGO_ALLOWED_HOSTS` | `smkmuh1skh-api.onrender.com`; settings juga menerima `RENDER_EXTERNAL_HOSTNAME` dari Render. |
 | `DATABASE_URL` | Pooled Neon connection string, termasuk parameter TLS. |
 | `DATABASE_DIRECT_URL` | Direct Neon connection string untuk migration/seed saat build. |
-| `CORS_ALLOWED_ORIGINS` | `https://www.smkmuh1skh.my.id,https://smkmuh1skh.my.id` (tanpa trailing slash). |
+| `CORS_ALLOWED_ORIGINS` | `https://www.smkmutuharjo.my.id,https://smkmutuharjo.my.id` (tanpa trailing slash). |
 | `CSRF_TRUSTED_ORIGINS` | Origin HTTPS API dan kedua domain frontend. Blueprint memberi nilai awal. |
 | `PORT` | Disediakan Render; jangan buat nilai manual kecuali ada kebutuhan khusus. |
 
@@ -138,7 +137,7 @@ rencanakan perpindahan data dan deploy beberapa tahap.
 ## 4. Sambungkan domain dan aktifkan HTTPS
 
 1. Di Vercel, buka project frontend → **Settings → Domains**, lalu tambahkan
-   `www.smkmuh1skh.my.id` dan `smkmuh1skh.my.id`. Jadikan alamat `www` sebagai
+   `www.smkmutuharjo.my.id` dan `smkmutuharjo.my.id`. Jadikan alamat `www` sebagai
    domain utama dan atur apex agar redirect ke `www`.
 2. Vercel akan menampilkan DNS record yang dibutuhkan untuk masing-masing
    domain. Pada panel DNS registrar, buat record yang nilainya persis seperti
@@ -150,7 +149,7 @@ rencanakan perpindahan data dan deploy beberapa tahap.
    email dan verifikasi yang sudah ada.
 4. Tunggu DNS terpropagasi, lalu pastikan kedua domain berstatus **Valid** di
    Vercel dan sertifikat TLS/SSL aktif. Uji
-   `https://www.smkmuh1skh.my.id` dan pastikan apex redirect ke sana.
+   `https://www.smkmutuharjo.my.id` dan pastikan apex redirect ke sana.
 5. Pastikan `CORS_ALLOWED_ORIGINS` di Render berisi kedua origin frontend,
    dengan protokol `https://` dan tanpa trailing slash. Simpan perubahan dan
    deploy backend lagi.
@@ -164,7 +163,7 @@ https://smkmuh1skh-api.onrender.com/api/
 https://smkmuh1skh-api.onrender.com/api/profil/
 https://smkmuh1skh-api.onrender.com/api/jurusan/
 https://smkmuh1skh-api.onrender.com/api/berita/
-https://www.smkmuh1skh.my.id/
+https://www.smkmutuharjo.my.id/
 ```
 
 Lalu coba kirim formulir Kontak dan buka langsung halaman detail jurusan/berita.

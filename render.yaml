@@ -15,9 +15,9 @@ services:
       - key: DJANGO_ALLOWED_HOSTS
         value: smkmuh1skh-api.onrender.com
       - key: CORS_ALLOWED_ORIGINS
-        value: https://www.smkmuh1skh.my.id,https://smkmuh1skh.my.id
+        value: https://www.smkmutuharjo.my.id,https://smkmutuharjo.my.id
       - key: CSRF_TRUSTED_ORIGINS
-        value: https://smkmuh1skh-api.onrender.com,https://www.smkmuh1skh.my.id,https://smkmuh1skh.my.id
+        value: https://smkmuh1skh-api.onrender.com,https://www.smkmutuharjo.my.id,https://smkmutuharjo.my.id
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_DIRECT_URL

@@ -1,4 +1,7 @@
-const configuredApiUrl = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
+const defaultApiUrl = import.meta.env.PROD
+  ? "https://smkmuh1skh-api.onrender.com/api"
+  : "http://127.0.0.1:8000/api";
+const configuredApiUrl = import.meta.env.VITE_API_URL || defaultApiUrl;
 export const API_URL = configuredApiUrl.replace(/\/+$/, "");
 
 function endpointUrl(path) {

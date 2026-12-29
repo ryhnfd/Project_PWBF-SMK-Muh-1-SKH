@@ -23,12 +23,13 @@ ALLOWED_HOSTS = [
     for host in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
     if host.strip()
 ]
-render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
-if render_hostname and render_hostname not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append(render_hostname)
-vercel_hostname = os.getenv("VERCEL_URL", "").strip()
-if vercel_hostname and vercel_hostname not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append(vercel_hostname)
+for platform_hostname in (
+    os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip(),
+    os.getenv("VERCEL_URL", "").strip(),
+    os.getenv("VERCEL_PROJECT_PRODUCTION_URL", "").strip(),
+):
+    if platform_hostname and platform_hostname not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(platform_hostname)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
